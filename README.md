@@ -2,7 +2,8 @@
 
 A BDD-style UI test automation project and a Postman/Newman API test suite for an e-commerce website. Built with Java, Selenium and Cucumber.
 
-**Application under test:** [Sauce Demo (Swag Labs)](https://www.saucedemo.com), a public practice e-commerce site
+**Application under test:** [Sauce Demo (Swag Labs)](https://www.saucedemo.com), a public practice e-commerce site.
+Test credentials in `configuration.properties` are the public demo credentials published on the Sauce Demo login page.
 
 ## Tech Stack
 - **Language:** Java 17
