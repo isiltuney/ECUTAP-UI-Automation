@@ -14,8 +14,8 @@ A BDD-style UI test automation project and a Postman/Newman API test suite for a
 - **API testing:** Postman and Newman (htmlextra reporter)
 
 ## Sprint 1: UI Test Automation
-| ID | Type | Scenario | Result |
-|----|------|----------|--------|
+| ID | Type | Scenario | Cucumber result |
+|----|------|----------|-----------------|
 | TC-001 | Positive | End-to-end successful purchase flow | 8/8 steps passed |
 | TC-002 | Negative | Login with invalid credentials shows the expected error message | 3/3 steps passed |
 
@@ -32,8 +32,8 @@ Total: 5 assertions across 2 requests, all passed.
 
 ## Reports
 - **Cucumber HTML report:** generated in the `target/` directory after each local test run (not committed to the repository).
-- **Zephyr execution report:** `reports/Sprint1_UI_Regression_Report.pdf` shows the Sprint 1 results for TC-001 and TC-002, linked to Jira issue `ECUTAP-1`.
-- **Newman HTML report:** generated with the `htmlextra` reporter when the API collection is run.
+- **Zephyr test cycle:** `reports/Sprint1_UI_Regression_Report.pdf` is an export of the Zephyr test cycle `ECUTAP-R1`. It documents TC-001 and TC-002 with their manual execution results, linked to Jira issue `ECUTAP-1`. Automated Cucumber results are not synced to Zephyr.
+- **Newman HTML report:** a sample run is saved in the `newman/` folder (2 requests, 5 assertions, 0 failures). Download the file and open it in a browser to see the dashboard.
 
 ## How to Run
 
