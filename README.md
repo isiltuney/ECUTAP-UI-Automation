@@ -1,35 +1,53 @@
-# ECUTAP E-Commerce UI Test Automation Framework
+# ECUTAP E-Commerce Test Automation
 
-This repository contains a professional BDD (Behavior-Driven Development ) test automation framework built to validate the core functionalities and security boundaries of an e-commerce platform.
+A BDD-style UI test automation project and a Postman/Newman API test suite for an e-commerce website. Built with Java, Selenium and Cucumber.
 
-## Tech Stack & Architecture 
+**Application under test:** [Sauce Demo (Swag Labs)](https://www.saucedemo.com), a public practice e-commerce site
+
+## Tech Stack
 - **Language:** Java 17
-- **Automation Tool:** Selenium WebDriver (v4.25.0)
-- **BDD FrameWork:** Cucumber Java & JUnit
-- **Build Tool:** Maven
-- **Design Pattern:** Page Object Model (POM) & Singleton Driver Pattern
-- **Project Management:** Agile/Scrum processes managed via Jira & Zephyr
+- **UI automation:** Selenium WebDriver 4.25.0
+- **BDD:** Cucumber (Java) with JUnit
+- **Build tool:** Maven
+- **Design patterns:** Page Object Model (POM), Singleton WebDriver
+- **Test management:** Jira and Zephyr
+- **API testing:** Postman and Newman (htmlextra reporter)
 
-## Executed Test Scenarios
-1. **TC-001 (Positive):** End-to-End Successful Purchase Flow (8/8 steps PASSED)
-2. **TC-002 (Negative):** Block Login with Invalid Credentials and verify error messages (3/3 steps PASSED)
+## Sprint 1: UI Test Automation
+| ID | Type | Scenario | Result |
+|----|------|----------|--------|
+| TC-001 | Positive | End-to-end successful purchase flow | 8/8 steps passed |
+| TC-002 | Negative | Login with invalid credentials shows the expected error message | 3/3 steps passed |
 
-## Reporting & Agile Traceability
-- **Local Execution Reports:** Interactive **Cucumber HTML Reports** are automatically generated under the `target/` directory after each test execution to provide deep technical insights into step-by-step validations.
-- **Enterprise QA Artifacts:** To ensure compliance with professional Agile/Scrum disciplines, the official execution metrics have been exported from **SmartBear Test Management (Zephyr)** and attached inside the `/reports` directory:
-    - `Sprint1_UI_Regression_Report.pdf`: A comprehensive corporate test execution summary featuring visual metric charts (Pie-Charts) that confirm a 100% success rate (**PASSED**) for both `TC-001` and `TC-002`, fully cross-referenced with Jira issue `ECUTAP-1`.
+## Sprint 2: API Test Automation
+API tests run against the public [ReqRes](https://reqres.in) API.
+
+| ID | Request | Assertions |
+|----|---------|------------|
+| TC-API-001 | GET list users | Status code is 200; response time is under 1000 ms; current page is 2 |
+| TC-API-002 | POST create user | Status code is 201; created user name matches the name sent in the request |
+
+Total: 5 assertions across 2 requests, all passed.
 
 
-## Sprint 2: Backend API Test Automation (Postman & Newman)
- In second sprint, we shifted our focus to backend validation by automating REST API endpoints (ReqRes simulation) to ensure data integrity and lightning-fast backend response times.
- 
-## API Tech Stack 
-- **API Tooling:** Postman (Manual & Script Verification)
-- **Automation Execution:** Newman CLI (Commad Line Interface)
-- **CI/CD Readliness:** Automated using Node.js environment variables.
-- **Reporting:** Advanced HTML Reporting via 'newman-reporter-htmlextra'.
+## Reports
+- **Cucumber HTML report:** generated in the `target/` directory after each local test run (not committed to the repository).
+- **Zephyr execution report:** `reports/Sprint1_UI_Regression_Report.pdf` shows the Sprint 1 results for TC-001 and TC-002, linked to Jira issue `ECUTAP-1`.
+- **Newman HTML report:** generated with the `htmlextra` reporter when the API collection is run.
 
-## API Automation Test Results (5/5 Assertions PASSED)
-- **TC-API-001 (GET List Users):** Status 200 OK verified, response time <1000ms, pagination logic checked.
-- **TC-API-002 (POST Create User):** Status 201 Created verified, payload data reflection tested.
-- All automation artifacts, environment variables, and execution cycle results are tracked back and linked to Jira user stroies using **Zephyr Squad Traceability Matrices**.
+## How to Run
+
+**UI tests** (requires Java 17, Maven and Google Chrome):
+```
+mvn test
+```
+
+**API tests** (requires Node.js and Newman):
+```
+npm install -g newman newman-reporter-htmlextra
+newman run ECUTAP_E-Commerce_API_Testing.postman_collection.json -e QA_Environment.postman_environment.json -r htmlextra
+```
+
+## Next Steps
+- Add a CI pipeline (GitHub Actions) to run the tests on every push.
+- Add more negative and boundary-value test cases.
