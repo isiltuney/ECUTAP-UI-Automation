@@ -36,6 +36,7 @@ Total: 5 assertions across 2 requests, all passed.
 - **Zephyr test cycle:** `reports/Sprint1_UI_Regression_Report.pdf` is an export of the Zephyr test cycle `ECUTAP-R1`. It documents TC-001 and TC-002 with their manual execution results, linked to Jira issue `ECUTAP-1`. Automated Cucumber results are not synced to Zephyr.
 - **Newman HTML report:** a sample run is saved in the `newman/` folder (2 requests, 5 assertions, 0 failures). Download the file and open it in a browser to see the dashboard.
 
+
 ## How to Run
 
 **UI tests** (requires Java 17, Maven and Google Chrome):
@@ -52,3 +53,4 @@ newman run ECUTAP_E-Commerce_API_Testing.postman_collection.json -e QA_Environme
 ## Next Steps
 - Add a CI pipeline (GitHub Actions) to run the tests on every push.
 - Add more negative and boundary-value test cases.
+- Replace fixed waits (`Thread.sleep`) with explicit waits.
