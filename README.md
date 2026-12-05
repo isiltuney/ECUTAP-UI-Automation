@@ -2,6 +2,9 @@
 
 ![Newman API Tests](https://github.com/isiltuney/ECUTAP-UI-Automation/actions/workflows/newman.yml/badge.svg)
 
+![UI Tests](https://github.com/isiltuney/ECUTAP-UI-Automation/actions/workflows/ui-tests.yml/badge.svg)
+
+
 A BDD-style UI test automation project and a Postman/Newman API test suite for an e-commerce website. Built with Java, Selenium and Cucumber.
 
 **Application under test:** [Sauce Demo (Swag Labs)](https://www.saucedemo.com), a public practice e-commerce site.
@@ -36,7 +39,7 @@ Total: 5 assertions across 2 requests, all passed.
 ## Reports
 - **Cucumber HTML report:** generated in the `target/` directory after each local test run (not committed to the repository).
 - **Zephyr test cycle:** `reports/Sprint1_UI_Regression_Report.pdf` is an export of the Zephyr test cycle `ECUTAP-R1`. It documents TC-001 and TC-002 with their manual execution results, linked to Jira issue `ECUTAP-1`. Automated Cucumber results are not synced to Zephyr.
-- **CI:** Newman API tests run automatically on every push via GitHub Actions. The HTML report is attached to each run as an artifact.
+- **CI:** Newman API tests and Selenium/Cucumber UI tests (headless Chrome) run automatically on every push via GitHub Actions. Test reports are attached to each run as artifacts.
 - **Newman HTML report:** a sample run is saved in the `newman/` folder (2 requests, 5 assertions, 0 failures). Download the file and open it in a browser to see the dashboard.
 
   ![Newman summary](docs/newman-summary.png)
@@ -56,6 +59,5 @@ newman run ECUTAP_E-Commerce_API_Testing.postman_collection.json -e QA_Environme
 ```
 
 ## Next Steps
-- Add the Selenium/Cucumber UI tests to the CI pipeline (headless Chrome).
 - Add more negative and boundary-value test cases.
 - Replace fixed waits (`Thread.sleep`) with explicit waits.
