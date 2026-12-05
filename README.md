@@ -59,5 +59,6 @@ newman run ECUTAP_E-Commerce_API_Testing.postman_collection.json -e QA_Environme
 ```
 
 ## Next Steps
+- Replace fixed waits (`Thread.sleep`) with explicit waits to shorten CI run time.
 - Add more negative and boundary-value test cases.
 - Replace fixed waits (`Thread.sleep`) with explicit waits.
