@@ -26,6 +26,15 @@ public class Driver {
             options.addArguments("--disable-extensions"); // Eklentileri kapatır
             options.addArguments("--password-store=basic"); // Şifre havuzunu devre dışı bırakır
 
+             // CI ortamında (GitHub Actions) ekran olmadığı için Chrome'u ekransız çalıştır
+            // Yerelde çalıştırırken bu ayar verilmediği için tarayıcı normal açılır
+            if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
+                options.addArguments("--headless=new");
+                options.addArguments("--no-sandbox");
+                options.addArguments("--disable-dev-shm-usage");
+                options.addArguments("--window-size=1920,1080");
+            }
+
             //Şifre yöneticisi uyarılarını engelleme profili
             java.util.Map<String, Object> prefs = new java.util.HashMap<>();
             prefs.put("credentials_enable_service", false);
