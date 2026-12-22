@@ -15,7 +15,7 @@ Test credentials in `configuration.properties` are the public demo credentials p
 - **UI automation:** Selenium WebDriver 4.25.0
 - **BDD:** Cucumber (Java) with JUnit
 - **Build tool:** Maven
-- **Design patterns:** Page Object Model (POM), Singleton WebDriver
+- **Design patterns:** Singleton WebDriver
 - **Test management:** Jira and Zephyr
 - **API testing:** Postman and Newman (htmlextra reporter)
 
@@ -61,4 +61,4 @@ newman run ECUTAP_E-Commerce_API_Testing.postman_collection.json -e QA_Environme
 ## Next Steps
 - Replace fixed waits (`Thread.sleep`) with explicit waits to shorten CI run time.
 - Add more negative and boundary-value test cases.
-- Replace fixed waits (`Thread.sleep`) with explicit waits.
+
